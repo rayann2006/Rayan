@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تحقق خاص</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 80px;
+  }
+  .box {
+    display: none;
+  }
+  button {
+    padding: 8px 15px;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- السؤال الأول -->
+<div id="q1" class="box" style="display:block;">
+  <h3>سؤال 1</h3>
+  <p>اكتب سنة عيد ميلاد SPEAR</p>
+  <input type="number" id="year">
+  <br>
+  <button onclick="checkQ1()">متابعة</button>
+  <p id="e1" style="color:red;"></p>
+</div>
+
+<!-- السؤال الثاني -->
+<div id="q2" class="box">
+  <h3>سؤال 2</h3>
+  <p>ماهي الأكلة المفضلة عند Spear؟</p>
+
+  <label>
+    <input type="radio" name="food" value="شيشبرك"> الشيشبرك
+  </label><br>
+
+  <label>
+    <input type="radio" name="food" value="منسف"> المنسف
+  </label><br>
+
+  <label>
+    <input type="radio" name="food" value="شاورما"> الشاورما
+  </label><br>
+
+  <button onclick="checkQ2()">دخول</button>
+  <p id="e2" style="color:red;"></p>
+</div>
+
+<!-- الرسالة النهائية -->
+<div id="msg" class="box">
+  <h2>📩 رسالة خاصة</h2>
+  <p>
+    حلي مشاكلك العائلية كاملة بعدها ادخلي عالحساب تبعك لأن انتي مخبصة فيه كثير<br><br>
+
+    كلمة سر حسابك الجديدة:<br>
+    <b>nihel123456789.</b><br><br>
+
+    ما بنصحك تفتحي حسابك بدون ما تحلي مشاكلك ببيتك.<br>
+    في حال بدك تحكي مع مريم من حساب جديد اكتبيلي بالواتس نقطة حتى افهمك.
+  </p>
+</div>
+
+<script>
+function checkQ1() {
+  const year = document.getElementById("year").value;
+  if (year === "2006") {
+    document.getElementById("q1").style.display = "none";
+    document.getElementById("q2").style.display = "block";
+  } else {
+    document.getElementById("e1").innerText = "إجابة خاطئة";
+  }
+}
+
+function checkQ2() {
+  const food = document.querySelector('input[name="food"]:checked');
+  if (food && food.value === "شيشبرك") {
+    document.getElementById("q2").style.display = "none";
+    document.getElementById("msg").style.display = "block";
+  } else {
+    document.getElementById("e2").innerText = "إجابة خاطئة";
+  }
+}
+</script>
+
+</body>
+</html>
